@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Studio Juliana Mello</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap">
+<style>
+/* Layout: salão de luxo em papel blush. Arco com a foto do studio, cardápio de serviços em duas colunas com sacolinha que monta a mensagem de WhatsApp, faixa vinho para o laser. Tema único (identidade da marca). */
+:root{
+  --bg:#fbf3f1; --paper:#fffaf8; --ink:#2b1118; --muted:#7a5a62;
+  --wine:#8e1a3c; --wine-2:#6d1230; --rose:#e3a1b3; --soft:#f6dde3; --gold:#c39a5b; --deep:#3a0d1c; --deep-ink:#fbeef1;
+  --line:rgba(43,17,24,.12);
+  --f-caps:"Cinzel","Trajan Pro",Georgia,serif;
+  --f-display:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
+  --f-script:"Pinyon Script","Great Vibes","Brush Script MT",cursive;
+  --f-body:"Jost","Futura","Century Gothic",system-ui,sans-serif;
+  --r-lg:26px; --r-md:16px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.005em}
+p{margin:0}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px;border-radius:8px}
+.w{width:100%;max-width:1200px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));position:relative;z-index:1}
+section{position:relative;padding-block:clamp(60px,9vw,116px)}
+.eyebrow{font-family:var(--f-caps);font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--wine);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:30px;height:1px;background:var(--gold)}
+.script{font-family:var(--f-script);font-weight:400;color:var(--wine);letter-spacing:0}
+.h2{font-size:clamp(40px,6vw,72px)}
+.h2 .script{font-size:1.18em;line-height:.6}
+.lead{font-size:clamp(16.5px,1.6vw,19px);color:var(--muted);max-width:58ch}
+.sec-head{display:grid;gap:16px;margin-bottom:clamp(28px,4vw,48px)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;text-decoration:none;font-family:var(--f-caps);font-weight:600;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;padding:15px 24px 14px;border-radius:999px;background:linear-gradient(180deg,#a0234a,var(--wine) 60%,var(--wine-2));color:#fff;box-shadow:0 0 0 1.5px var(--gold) inset,0 14px 26px -14px var(--wine);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1.5px var(--gold) inset,0 18px 30px -14px var(--wine)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:0 0 0 1.5px var(--line) inset}
+.btn.ghost:hover{box-shadow:0 0 0 1.5px var(--wine) inset}
+.btn.light{background:rgba(255,255,255,.1);color:var(--deep-ink);box-shadow:0 0 0 1.5px rgba(255,255,255,.25) inset}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* entrada */
+.intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 30%,#7a1634,var(--deep));color:var(--deep-ink);transition:transform 1s cubic-bezier(.7,0,.2,1),border-radius 1s cubic-bezier(.7,0,.2,1);animation:introGone 0s 4.5s forwards}
+.intro__in{display:grid;justify-items:center;gap:6px;text-align:center;padding:16px}
+.intro__jm{font-family:var(--f-caps);font-size:clamp(70px,13vw,128px);line-height:1;color:var(--gold);letter-spacing:-.04em;animation:pop .9s cubic-bezier(.2,.8,.2,1) both}
+.intro__name{font-family:var(--f-caps);font-size:clamp(15px,2.6vw,22px);letter-spacing:.34em;animation:pop .8s .35s cubic-bezier(.2,.8,.2,1) both}
+.intro__mello{font-family:var(--f-script);font-size:clamp(46px,9vw,84px);line-height:.9;color:var(--rose);clip-path:inset(0 100% 0 0);animation:write 1.1s .7s cubic-bezier(.5,0,.2,1) forwards}
+.intro.done{transform:translateY(-100%);border-radius:0 0 50% 50% / 0 0 16vh 16vh}
+@keyframes pop{from{opacity:0;transform:translateY(24px)}}
+@keyframes write{to{clip-path:inset(0 0 0 0)}}
+@keyframes introGone{to{visibility:hidden;pointer-events:none}}
+
+/* faixa de prévia + nav */
+.preview{background:var(--deep);color:var(--deep-ink);font-size:12.5px;letter-spacing:.08em;text-align:center;padding:8px 16px;position:relative;z-index:61}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding-block:10px}
+.nav .bar{display:flex;align-items:center;gap:14px;justify-content:space-between;background:rgba(255,250,248,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:7px 7px 7px 10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:cover}
+.logo span{display:grid;line-height:1}
+.logo small{font-family:var(--f-caps);font-size:9.5px;letter-spacing:.38em;color:var(--muted)}
+.logo b{font-family:var(--f-caps);font-weight:600;font-size:16px;letter-spacing:.08em}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.nav ul a{font-size:14px;font-weight:500;text-decoration:none;padding:8px 13px;border-radius:999px;color:var(--muted);transition:.2s;white-space:nowrap}
+.nav ul a:hover{background:var(--soft);color:var(--ink)}
+@media(max-width:980px){.nav ul{display:none}}
+.logo b{white-space:nowrap}
+@media(max-width:420px){.logo small{display:none}.logo b{font-size:13.5px;letter-spacing:.04em}.logo img{width:38px;height:38px}.nav .btn{padding:12px 16px 11px;font-size:12px}}
+
+/* hero */
+.hero{padding-block:clamp(26px,4vw,56px) clamp(56px,8vw,100px);overflow:clip}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(48px,7.4vw,98px);margin-block:20px 22px}
+.hero h1 .script{display:block;font-size:1.2em;line-height:.85;margin-top:.04em}
+.hero .lead{margin-bottom:30px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:38px;padding-top:24px;border-top:1px solid var(--line)}
+.hero-meta div{font-size:13.5px;color:var(--muted);max-width:16ch}
+.hero-meta b{display:block;font-family:var(--f-display);font-size:34px;line-height:1.05;color:var(--wine);font-weight:600;font-variant-numeric:lining-nums}
+.arch{position:relative;max-width:480px;width:100%;margin-inline:auto;aspect-ratio:4/5.1}
+.arch__img{position:absolute;inset:0;border-radius:999px 999px var(--r-lg) var(--r-lg);overflow:hidden;background:var(--soft);box-shadow:0 30px 60px -36px rgba(58,13,28,.55)}
+.arch__img img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.arch::before{content:"";position:absolute;inset:-14px;border:1px solid var(--gold);border-radius:999px 999px 34px 34px;opacity:.7}
+.bubble{position:absolute;width:clamp(96px,11vw,132px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid var(--paper);box-shadow:0 18px 34px -16px rgba(58,13,28,.5);animation:float 7s ease-in-out infinite;z-index:2}
+.bubble img{width:100%;height:100%;object-fit:cover}
+.bubble.b1{left:-10%;top:14%}
+.bubble.b2{right:-8%;bottom:18%;animation-delay:-3s}
+.tag{position:absolute;z-index:3;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:500;box-shadow:0 14px 28px -16px rgba(58,13,28,.45);display:flex;gap:8px;align-items:center;white-space:nowrap;animation:float 6s ease-in-out infinite}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.tag.t1{right:-4%;top:9%;animation-delay:-1s}
+.tag.t2{left:2%;bottom:5%;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.arch{max-width:400px}.bubble.b1{left:-2%}.bubble.b2{right:-2%}.tag.t1{right:0}}
+
+/* faixa */
+.ribbon{background:var(--wine);color:#fff;overflow:hidden;white-space:nowrap;padding-block:16px;border-block:1px solid var(--gold)}
+.ribbon .t{display:inline-flex;animation:marq 40s linear infinite}
+.ribbon span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font-family:var(--f-caps);font-size:clamp(16px,1.8vw,21px);letter-spacing:.22em}
+.ribbon span i{font-family:var(--f-script);font-style:normal;letter-spacing:0;font-size:1.7em;color:var(--rose);line-height:.6}
+.ribbon span::after{content:"♡";color:var(--gold);letter-spacing:0;font-size:.9em}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* procedimentos */
+.menu{display:grid;grid-template-columns:280px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.cats{position:sticky;top:96px;display:grid;gap:6px}
+.cat{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:14px;padding:8px 12px 8px 8px;cursor:pointer;transition:.2s}
+.cat img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line)}
+.cat b{display:block;font-family:var(--f-display);font-size:21px;font-weight:600;line-height:1.1}
+.cat small{color:var(--muted);font-size:12.5px}
+.cat:hover{background:var(--soft)}
+.cat[aria-selected="true"]{background:var(--paper);border-color:var(--line);box-shadow:0 14px 30px -22px rgba(58,13,28,.5)}
+.cat[aria-selected="true"] img{box-shadow:0 0 0 2px var(--wine)}
+.search{position:relative;margin-bottom:10px}
+.search input{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:13px 18px 13px 44px;font-size:15px;outline:none;transition:border-color .2s}
+.search input:focus{border-color:var(--wine)}
+.search svg{position:absolute;left:16px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--muted)}
+.panel{background:var(--paper);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 1px 0 var(--line),0 30px 60px -44px rgba(58,13,28,.55)}
+.panel__head{position:relative;min-height:190px;display:grid;align-content:end;padding:clamp(20px,3vw,32px);color:#fff;overflow:hidden}
+.panel__head img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panel__head::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(58,13,28,.86),rgba(58,13,28,.45) 60%,rgba(58,13,28,.05))}
+.panel__head>*{position:relative;z-index:1}
+.panel__head h3{font-size:clamp(34px,4.4vw,52px)}
+.panel__head p{font-family:var(--f-caps);font-size:12px;letter-spacing:.24em;text-transform:uppercase;opacity:.9;margin-top:6px}
+.panel__body{padding:clamp(10px,2vw,20px) clamp(14px,3vw,32px) clamp(20px,3vw,30px)}
+.grp{font-family:var(--f-caps);font-size:12.5px;letter-spacing:.28em;color:var(--wine);padding:22px 0 6px;display:flex;align-items:center;gap:14px}
+.grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:14px;align-items:center;padding:16px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.item h4{margin:0;font-family:var(--f-display);font-size:23px;font-weight:600;line-height:1.1}
+.item h4 em{font-style:normal;font-family:var(--f-body);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--soft);color:var(--wine);padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:4px;white-space:nowrap}
+.item p{font-size:14.5px;color:var(--muted);line-height:1.5;margin-top:4px}
+.item .cat-of{font-family:var(--f-caps);font-size:10.5px;letter-spacing:.2em;color:var(--gold);display:block;margin-bottom:2px}
+.price{text-align:right;font-weight:600;color:var(--wine);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:17px}
+.price small{display:block;font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.add{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--wine);background:transparent;color:var(--wine);cursor:pointer;display:grid;place-items:center;transition:.2s}
+.add svg{width:18px;height:18px;transition:transform .25s}
+.add:hover{background:var(--soft)}
+.add[aria-pressed="true"]{background:var(--wine);color:#fff}
+.add[aria-pressed="true"] svg{transform:rotate(45deg)}
+.note{margin-top:16px;background:var(--soft);border-radius:14px;padding:14px 18px;font-size:14.5px;color:var(--ink)}
+.note b{color:var(--wine)}
+.empty{padding:36px 4px;color:var(--muted);text-align:center}
+.fine{margin-top:16px;font-size:13px;color:var(--muted)}
+@media(max-width:900px){
+  .menu{grid-template-columns:1fr}
+  .cats{position:static;display:flex;overflow-x:auto;gap:8px;padding:4px 2px 10px;scrollbar-width:none;margin-inline:-4px}
+  .cats::-webkit-scrollbar{display:none}
+  .cats .search{flex:0 0 100%;display:none}
+  .cat{flex:none;width:auto;flex-direction:column;gap:6px;padding:8px 10px;text-align:center}
+  .cat b{font-size:16px}
+  .cat small{display:none}
+  .search.m{display:block}
+}
+@media(min-width:901px){.search.m{display:none}}
+@media(max-width:520px){.item{grid-template-columns:minmax(0,1fr) 44px;row-gap:6px}.price{grid-column:1;grid-row:2;text-align:left}.add{grid-column:2;grid-row:1 / span 2}.price small{display:inline;margin-right:6px}.hero .eyebrow{letter-spacing:.2em;font-size:11.5px}}
+
+/* sacolinha */
+.bag{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);z-index:70;width:min(640px,calc(100% - 24px));background:var(--deep);color:var(--deep-ink);border-radius:22px;box-shadow:0 24px 50px -20px rgba(30,5,14,.7),0 0 0 1px rgba(195,154,91,.5) inset;transition:transform .45s cubic-bezier(.2,.9,.3,1.05)}
+.bag.on{transform:translate(-50%,0)}
+.bag__bar{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px}
+.bag__toggle{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;cursor:pointer;text-align:left;padding:0;color:inherit}
+.bag__count{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--deep);display:grid;place-items:center;font-weight:600;flex:none}
+.bag__sum{min-width:0}
+.bag__sum b{display:block;font-family:var(--f-display);font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.bag__sum small{font-size:12px;opacity:.75}
+.bag .btn{padding:13px 18px 12px;font-size:12px;flex:none}
+.bag__list{max-height:0;overflow:auto;transition:max-height .35s;padding:0 18px}
+.bag.open .bag__list{max-height:min(46vh,360px);padding-bottom:12px}
+.bag__list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14.5px;align-items:center}
+.bag__list ul{list-style:none;margin:0;padding:0}
+.bag__list button{background:none;border:0;color:var(--rose);cursor:pointer;font-size:13px;padding:4px 0 4px 10px;text-decoration:underline}
+.bag__list .tot{opacity:.75;font-size:12.5px;padding:6px 0 0}
+@media(max-width:480px){.bag .btn span{display:none}.bag .btn{padding:13px 15px}}
+
+/* laser */
+.laser{background:radial-gradient(90% 70% at 85% 0%,#6e1531,var(--deep) 70%);color:var(--deep-ink);overflow:clip}
+.laser .eyebrow{color:var(--rose)}
+.laser .lead{color:rgba(251,238,241,.75)}
+.laser .script{color:var(--rose)}
+.laser-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:10px}
+.lz{background:rgba(255,255,255,.05);border:1px solid rgba(195,154,91,.35);border-radius:var(--r-md);overflow:hidden;display:flex;flex-direction:column}
+.lz img{width:100%;height:auto;aspect-ratio:228/186;object-fit:cover}
+.lz div{padding:16px 16px 18px;display:grid;gap:6px;flex:1}
+.lz h3{font-size:24px}
+.lz p{font-size:14px;opacity:.75}
+.lz .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px}
+.lz .row b{font-variant-numeric:tabular-nums;color:#fff;font-size:17px}
+.lz .row small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;font-weight:500}
+.lz .add{border-color:var(--gold);color:var(--gold)}
+.lz .add[aria-pressed="true"]{background:var(--gold);color:var(--deep)}
+.laser-day{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;border:1px dashed rgba(195,154,91,.6);border-radius:var(--r-md);padding:20px 24px}
+.laser-day h3{font-size:32px}
+.laser-day h3 .script{font-size:1.25em}
+.laser-day p{opacity:.8;max-width:52ch}
+@media(max-width:980px){.laser-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.laser-grid{grid-template-columns:1fr}}
+
+/* sobre */
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,84px);align-items:center}
+.about .pic{position:relative;max-width:440px;width:100%;margin-inline:auto}
+.about .pic img{width:100%;aspect-ratio:500/640;object-fit:cover;border-radius:var(--r-lg) var(--r-lg) 999px 999px}
+.about .pic::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid var(--gold);border-radius:var(--r-lg) var(--r-lg) 999px 999px;z-index:-1}
+.about .seal{position:absolute;left:-8%;bottom:8%;width:120px;height:120px;border-radius:50%;background:#fff;padding:6px;box-shadow:0 16px 30px -16px rgba(58,13,28,.5)}
+.about .seal img{width:100%;height:100%;border-radius:50%;aspect-ratio:1;object-fit:contain}
+.about blockquote{margin:24px 0 0;font-family:var(--f-display);font-style:italic;font-size:clamp(22px,2.6vw,30px);line-height:1.25;color:var(--wine);padding-left:20px;border-left:1px solid var(--gold)}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:30px}
+.perk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.35}
+.perk::before{content:"♡";color:var(--wine);font-size:16px;line-height:1.1}
+@media(max-width:860px){.about{grid-template-columns:1fr}.about .seal{left:0;width:96px;height:96px}}
+
+/* antes de vir */
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--paper);border-radius:var(--r-lg);padding:clamp(22px,3vw,32px);border:1px solid var(--line);display:grid;gap:14px;align-content:start}
+.card h3{font-size:30px}
+.card ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.card li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15px;line-height:1.45}
+.card li i{font-style:normal;color:var(--wine);font-family:var(--f-display);font-size:20px;line-height:1.1;font-weight:700}
+.card.dark{background:var(--deep);color:var(--deep-ink);border-color:var(--deep)}
+.card.dark h3 .script{color:var(--rose)}
+.card.dark li i{color:var(--gold)}
+.big2x{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big2x b{font-family:var(--f-display);font-size:64px;line-height:.9;color:var(--wine)}
+.pix{border-top:1px dashed var(--line);padding-top:14px;display:grid;gap:8px;font-size:14.5px}
+.pix code{font-family:var(--f-body);font-weight:600;font-size:17px;letter-spacing:.02em}
+.copy{justify-self:start;border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer}
+.copy:hover{border-color:var(--wine)}
+@media(max-width:980px){.info{grid-template-columns:1fr}}
+
+/* local */
+.loc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+.addr{font-family:var(--f-display);font-size:clamp(32px,4.4vw,52px);line-height:1.05;margin:18px 0 8px;font-weight:600}
+.contacts{display:grid;gap:10px;margin-top:22px}
+.contacts a,.contacts div{display:flex;gap:12px;align-items:center;text-decoration:none;font-size:16px}
+.contacts svg{width:22px;height:22px;color:var(--wine);flex:none}
+.metro{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;display:grid;gap:12px;justify-items:start}
+.metro b{font-family:var(--f-caps);letter-spacing:.2em;font-size:12.5px;color:var(--muted)}
+.metro strong{font-family:var(--f-display);font-size:34px;line-height:1.05}
+.line5{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.line5 i{width:14px;height:14px;border-radius:50%;background:#9b3894}
+@media(max-width:860px){.loc{grid-template-columns:1fr}}
+
+footer{background:var(--deep);color:var(--deep-ink);padding-block:64px 44px;text-align:center}
+footer .w{display:grid;gap:22px;justify-items:center}
+footer .big{font-family:var(--f-script);font-size:clamp(54px,9vw,104px);line-height:1;color:var(--rose)}
+footer p{opacity:.8}
+footer .fl{font-size:13px;opacity:.6;letter-spacing:.06em}
+
+.wa{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:55;width:58px;height:58px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px var(--gold),0 14px 28px -10px var(--wine);transition:opacity .3s,transform .3s}
+.wa svg{width:28px;height:28px}
+.wa.hide{opacity:0;transform:scale(.6);pointer-events:none}
+.toast{position:fixed;left:50%;top:calc(80px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{transform:translateY(24px);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.intro{display:none}.rv{transform:none}.intro__mello{clip-path:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<div class="intro" id="intro" aria-hidden="true"><div class="intro__in"><div class="intro__jm">JM</div><div class="intro__name">STUDIO JULIANA</div><div class="intro__mello">Mello</div></div></div>
+<div class="preview">Prévia para aprovação</div>
+
+<header class="nav"><div class="w"><div class="bar">
+  <a class="logo" href="#topo" aria-label="Studio Juliana Mello, início"><img src="img/logo.jpg" alt="" width="44" height="44"><span><small>STUDIO</small><b>JULIANA MELLO</b></span></a>
+  <ul>
+    <li><a href="#procedimentos">Procedimentos</a></li>
+    <li><a href="#laser">Laser</a></li>
+    <li><a href="#sobre">Quem somos</a></li>
+    <li><a href="#antes">Antes de vir</a></li>
+    <li><a href="#local">Como chegar</a></li>
+  </ul>
+  <a class="btn" data-wa="Olá, Juliana! Vim pelo site e quero agendar um horário." href="#" target="_blank" rel="noopener">Agendar</a>
+</div></div></header>
+
+<main id="topo">
+<section class="hero"><div class="w hero-grid">
+  <div>
+    <div class="eyebrow">Beleza · Autoestima · Cuidado</div>
+    <h1>Realce sua beleza, eleve sua <span class="script">autoestima.</span></h1>
+    <p class="lead">Cílios, sobrancelhas, micropigmentação, unhas, cabelo, estética e laser num só lugar, pertinho do Metrô Capão Redondo. Cada detalhe pensado para você sair ainda mais linda e confiante.</p>
+    <div class="cta-row">
+      <a class="btn" data-wa="Olá, Juliana! Vim pelo site e quero agendar um horário." href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.4-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>Agendar meu horário</a>
+      <a class="btn ghost" href="#procedimentos">Ver procedimentos</a>
+    </div>
+    <div class="hero-meta">
+      <div><b id="nServ">67</b>procedimentos com valor no site</div>
+      <div><b>45 min</b>cílios no Volume Express</div>
+      <div><b>2x</b>sem juros a partir de R$ 150</div>
+    </div>
+  </div>
+  <div class="arch rv">
+    <div class="arch__img"><img src="img/studio.jpg" alt="Recepção do Studio Juliana Mello" width="500" height="670"></div>
+    <div class="bubble b1"><img src="img/cilios-olho.jpg" alt="" width="446" height="300" style="object-position:40% 50%"></div>
+    <div class="bubble b2"><img src="img/unhas.jpg" alt="" width="356" height="330"></div>
+    <div class="tag t1">Ambiente aconchegante</div>
+    <div class="tag t2">Próx. Metrô Capão Redondo</div>
+  </div>
+</div></section>
+
+<div class="ribbon" aria-hidden="true"><div class="t" id="ribbon"></div></div>
+
+<section id="procedimentos"><div class="w">
+  <div class="sec-head rv"><div class="eyebrow">Procedimentos e valores</div><h2 class="h2">Monte o seu <span class="script">momento.</span></h2><p class="lead">Escolha a área, toque no <b>+</b> dos serviços que você quer e mande tudo de uma vez para o WhatsApp da Juliana. Ela confirma o horário com você.</p></div>
+  <div class="search m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="busca2" type="search" placeholder="Procurar serviço, ex.: henna, francesinha" aria-label="Procurar serviço"></div>
+  <div class="menu">
+    <div class="cats" id="cats" role="tablist" aria-label="Áreas"></div>
+    <div><div class="panel" id="panel" aria-live="polite"></div><p class="fine">Valores do catálogo do studio, sujeitos a alteração. Cabelos: valores a partir de, conforme comprimento e volume.</p></div>
+  </div>
+</div></section>
+
+<section class="laser" id="laser"><div class="w">
+  <div class="sec-head rv"><div class="eyebrow">Procedimentos a laser &amp; estética</div><h2 class="h2">Tecnologia avançada, <span class="script">resultados reais.</span></h2><p class="lead">Tratamentos a laser para cuidar da sua pele, remover o que incomoda e realçar ainda mais a sua beleza. Valores por sessão.</p></div>
+  <div class="laser-grid" id="laserGrid"></div>
+  <div class="laser-day rv">
+    <div><h3>Laser <span class="script">Day</span></h3><p>Um dia especial com tratamentos a laser e poucos horários disponíveis. Pergunte a próxima data e garanta o seu antes que a agenda fique completa.</p></div>
+    <a class="btn" data-wa="Olá, Juliana! Quando é o próximo Laser Day?" href="#" target="_blank" rel="noopener">Quero a próxima data</a>
+  </div>
+</div></section>
+
+<section id="sobre"><div class="w about">
+  <div class="pic rv"><img src="img/studio.jpg" alt="Interior do Studio Juliana Mello" width="500" height="670"><div class="seal"><img src="img/logo.jpg" alt="Logo Studio Juliana Mello" width="591" height="591"></div></div>
+  <div class="rv">
+    <div class="eyebrow">Quem somos</div>
+    <h2 class="h2" style="margin-block:16px 14px">Bem-vinda ao <span class="script">Studio.</span></h2>
+    <p class="lead">Somos especialistas em realçar sua beleza e elevar sua autoestima através de técnicas modernas e atendimento personalizado. Aqui, cada detalhe é pensado para que você se sinta ainda mais linda e confiante.</p>
+    <blockquote>Atendimento personalizado, ambiente aconchegante e técnicas atualizadas em cílios, unhas, sobrancelhas, micropigmentação e estética.</blockquote>
+    <div class="perks">
+      <div class="perk">Profissionais especializadas e qualificadas</div>
+      <div class="perk">Produtos premium e de alta qualidade</div>
+      <div class="perk">Ambiente aconchegante e moderno</div>
+      <div class="perk">Atendimento acolhedor e personalizado</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="antes" style="padding-top:0"><div class="w">
+  <div class="sec-head rv"><div class="eyebrow">Antes de vir</div><h2 class="h2">Tudo pronto para o seu <span class="script">horário.</span></h2></div>
+  <div class="info">
+    <div class="card rv">
+      <h3>Instruções</h3>
+      <ul>
+        <li><i>1</i>Chegue com 5 a 10 minutos de antecedência.</li>
+        <li><i>2</i>Evite trazer acompanhantes.</li>
+        <li><i>3</i>Atrasos acima de 10 minutos podem ser reagendados.</li>
+        <li><i>4</i>Para cílios, venha sem maquiagem nos olhos.</li>
+        <li><i>5</i>Em caso de doenças, alergias ou sensibilidade, avise antes.</li>
+      </ul>
+    </div>
+    <div class="card dark rv">
+      <h3>Regra do <span class="script">sinal</span></h3>
+      <ul>
+        <li><i>✓</i>Cancelou com 24 horas de antecedência? Devolvemos o sinal.</li>
+        <li><i>✕</i>Não compareceu sem avisar? O sinal não é devolvido.</li>
+        <li><i>♡</i>Agradecemos a compreensão e o respeito com o nosso trabalho e com outras clientes.</li>
+      </ul>
+    </div>
+    <div class="card rv">
+      <h3>Pagamento</h3>
+      <div class="big2x"><b>2x</b><span>sem juros no cartão a partir de R$ 150. Acima de 2x, consulte.</span></div>
+      <p style="font-size:15px;color:var(--muted)">Pix, dinheiro e cartão.</p>
+      <div class="pix"><span>Chave Pix (Itaú)</span><code id="pixKey">11 97436-8220</code><button class="copy" type="button" id="copyPix">Copiar chave Pix</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="local" style="padding-top:0"><div class="w loc">
+  <div class="rv">
+    <div class="eyebrow">Como chegar</div>
+    <div class="addr">Estrada de Itapecerica, 3557</div>
+    <p class="lead">Próximo ao Metrô Capão Redondo, São Paulo.</p>
+    <div class="cta-row" style="margin-top:22px">
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Estrada+de+Itapecerica%2C+3557%2C+S%C3%A3o+Paulo+SP" target="_blank" rel="noopener">Abrir no mapa</a>
+      <button class="btn ghost" id="copyAddr" type="button">Copiar endereço</button>
+    </div>
+    <div class="contacts">
+      <a data-wa="Olá, Juliana! Vim pelo site." href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.4-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>(11) 97436-8220 · agendamento fácil e rápido</a>
+      <a href="https://www.instagram.com/studiojulianamello/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@studiojulianamello</a>
+    </div>
+  </div>
+  <div class="metro rv">
+    <b>REFERÊNCIA</b>
+    <strong>Estação Capão Redondo</strong>
+    <span class="line5"><i></i>Linha 5 Lilás do Metrô</span>
+    <p class="lead" style="font-size:16px">Atendimento com hora marcada. Agende pelo WhatsApp antes de vir.</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <div class="big">Obrigada pela confiança!</div>
+  <p>Será um prazer cuidar de você.</p>
+  <a class="btn" data-wa="Olá, Juliana! Quero agendar meu horário." href="#" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+  <div class="fl">Studio Juliana Mello · Estrada de Itapecerica, 3557 · São Paulo, SP</div>
+</div></footer>
+
+<a class="wa" id="wa" data-wa="Olá, Juliana! Vim pelo site e quero agendar." href="#" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.4-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg></a>
+
+<div class="bag" id="bag" aria-live="polite">
+  <div class="bag__list" id="bagList"></div>
+  <div class="bag__bar">
+    <button class="bag__toggle" id="bagToggle" type="button" aria-expanded="false"><span class="bag__count" id="bagCount">0</span><span class="bag__sum"><b id="bagTotal">R$ 0,00</b><small id="bagHint">Toque para ver a lista</small></span></button>
+    <a class="btn" id="bagWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.4-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg><span>Agendar</span></a>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var WHATS="5511974368220";
+/* ===== catálogo (textos e valores do catálogo do studio) ===== */
+var CATS=[
+ {id:"cilios",n:"Cílios",s:"Realce o seu olhar",img:"cilios-olho",pos:"40% 45%",groups:[{items:[
+  ["Volume Jade",130,"Usamos 2 fios do volume Brasileiro em formato Y, conhecido como Mega Brasileiro. Resultado natural, leve e delicado."],
+  ["Volume Diamante",130,"Cílios 5D, também conhecido como Volume Inglês. Fios tecnológicos prontos (fans), com 4 ou 5 fios unidos na base e abertos em W. Olhar marcante e sofisticado."],
+  ["Volume Esmeralda",130,"Cílios 3D (Egípcio). Fios especiais em formato de W, com três ou quatro pontas unidas em uma única base. Olhar volumoso, definido e elegante."],
+  ["Volume Rubi (Brasileiro)",130,"Volume Brasileiro feito com fio Y. Resultado mais natural, com fios bem distribuídos, definindo e alongando o olhar."],
+  ["Cílios 30+",180,"Fios tecnológicos para um olhar intenso e volumoso. Não precisa de manutenção e dura em média de 30 a 40 dias."],
+  ["Volume Fox (Fox Eyes)",150,"Olhar alongado, levantado e com efeito “puxadinho” para as laterais, imitando o formato dos olhos de uma raposa."],
+  ["Técnica Volume Express",100,"Cílios preenchidos e naturais. Aplicação em 45 minutos.",{tag:"45 min"}],
+  ["Manutenção até 20 dias",100,"Reposição dos fios para manter seus cílios sempre lindos."],
+  ["Manutenção de 21 a 30 dias",115,"Reposição dos fios para manter seus cílios sempre lindos."],
+  ["Lash Lifting",130,"Curva, levanta e alinha os cílios naturais desde a raiz, sem extensões ou cílios postiços. Olhar mais aberto e natural."]]}]},
+ {id:"sobrancelhas",n:"Sobrancelhas",s:"Harmonia, expressão e beleza",img:"sobrancelha-olho",pos:"50% 35%",groups:[{items:[
+  ["Design de sobrancelha",40,"Com pinça ou cera. Modelagem personalizada para valorizar o seu olhar."],
+  ["Design com henna",55,"Preenche e define, realçando o formato com um efeito natural e harmonioso."],
+  ["Design com tintura",50,"Define e realça o formato com cor, para um olhar mais expressivo."],
+  ["Brow lamination",125,"Define, alinha e realça os fios, para um olhar mais marcante e sofisticado."]]}]},
+ {id:"micro",n:"Micropigmentação",s:"Realce a sua beleza natural",img:"micro-labial",pos:"50% 50%",groups:[{items:[
+  ["Micropigmentação de sobrancelhas",295,"Define, corrige falhas e realça o seu olhar com técnica personalizada e resultado natural."],
+  ["Micropigmentação labial",295,"Devolve a cor, define o contorno e realça a beleza natural dos seus lábios."],
+  ["Retoque anual de micropigmentação",230,"Mantém o resultado sempre bonito, com cor e definição por mais tempo."],
+  ["Retoque após 30 dias (sobrancelha)",70,""],
+  ["Retoque após 60 dias (lábios)",85,""]]}]},
+ {id:"gel",n:"Unhas em gel",s:"Beleza, resistência e elegância",img:"unhas",pos:"50% 50%",note:"<b>Já incluso:</b> cutícula e esmaltação em gel. Decoração: consulte o valor. Reposição de unha fora da data de manutenção: <b>R$ 15,00 cada</b>.",groups:[{items:[
+  ["Alongamento em gel com fibra de vidro",170,"Unhas mais resistentes, naturais e elegantes."],
+  ["Soft Gel (postiça realista express)",130,"Alongamento com aparência natural, leve, resistente e super elegante."],
+  ["Alongamento em gel com molde",145,"Mais praticidade, resistência e resultado uniforme."],
+  ["Banho de gel",115,"Feito na própria unha natural: fortalece, corrige imperfeições e dá um acabamento leve e sofisticado."],
+  ["Manutenção do alongamento até 30 dias",115,"Reposição e ajuste do alongamento, mantendo suas unhas sempre perfeitas."]]}]},
+ {id:"maos",n:"Mãos e pés",s:"Cuidado e bem-estar em cada detalhe",img:"maos",pos:"50% 40%",groups:[
+  {t:"Mãos",items:[["Esmaltação mão ou pé",22,""],["Manicure",45,""],["Manicure francesinha",49,""],["Manicure com banho de cristal",70,""],["Manicure com top gel",55,""],["Manicure com esmaltação em gel",80,""]]},
+  {t:"Pés",items:[["Pedicure",48,""],["Pedicure francesinha",50,""],["Pedicure com escalda-pés",58,""],["Pedicure com esmaltação em gel",65,""],["Pedicure com plástica dos pés",85,""]]},
+  {t:"Combo",items:[["Pedicure + manicure tradicional",70,"As duas juntas, com valor especial.",{tag:"Combo"}]]}]},
+ {id:"cabelos",n:"Cabelos",s:"Cuidado, beleza e transformação",img:"cabelo",pos:"50% 25%",from:true,groups:[{items:[
+  ["Aplicação de coloração com tinta da cliente",100,""],["Coloração / tonalização",130,""],["Corte e escova",110,""],["Escova",70,""],["Escova botox",140,""],["Escova e prancha",75,""],["Escova progressiva sem formol",180,""],["Progressiva com formol",180,""],["Hidratação + escova",100,""],["Reconstrução + escova",115,""],["Secagem",50,""]]}]},
+ {id:"estetica",n:"Estética",s:"Cuidado e beleza para a sua pele",img:"bronze",pos:"50% 30%",groups:[
+  {t:"Bronzeamento",items:[["Bronze a jato",150,"Bronzeado uniforme, natural e duradouro."],["Bronze express",100,"Praticidade e um bronzeado incrível."],["Banho de lua com esfoliação",120,"Pele renovada, macia e iluminada."],["Esfoliação (preparação para o bronze)",50,"Prepara a pele, remove as células mortas e potencializa o resultado do bronze."]]},
+  {t:"Depilação",items:[["Depilação perna inteira",70,""],["Depilação meia perna",45,""],["Depilação de axila",30,""],["Depilação íntima",85,""],["Depilação rosto",50,""],["Depilação do buço",20,""],["Depilação do nariz",20,""]]},
+  {t:"Rosto",items:[["Limpeza de pele",145,"Pele mais limpa, uniforme e saudável."],["Dermaplaning facial",90,"Renova a pele, remove células mortas e deixa o rosto mais liso e iluminado."],["Spa labial",70,"Hidratação profunda, devolve maciez, viço e saúde para os seus lábios."]]}]},
+ {id:"laser",n:"Laser",s:"Valor por sessão",img:"laser-rosto",pos:"50% 30%",groups:[{items:[
+  ["Tratamento de micose",139,"Unhas mais saudáveis e bonitas.",{sess:1,img:"ad-micose"}],
+  ["Remoção de micropigmentação",180,"Elimina pigmentos com segurança e tecnologia.",{sess:1,img:"ad-micro"}],
+  ["Remoção de tatuagem",100,"Diga adeus à tatuagem com mais liberdade. Valor varia conforme o tamanho.",{sess:1,from:1,img:"ad-tattoo"}],
+  ["Peeling de Hollywood",200,"Pele mais limpa, uniforme e radiante.",{sess:1,img:"ad-peeling"}],
+  ["Clareamento de axilas",149,"",{sess:1}],
+  ["Clareamento íntimo",198,"",{sess:1}]]}]}
+];
+
+/* ===== util ===== */
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function brl(n){return "R$ "+n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function wa(msg){return "https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(t){var e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},2400)}
+var PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+
+/* índice de serviços */
+var ALL=[],BY={};
+CATS.forEach(function(c){c.groups.forEach(function(g){g.items.forEach(function(it,ix){
+  var o=it[3]||{};var id=c.id+"-"+(g.t||"g")+"-"+ix;
+  var s={id:id,n:it[0],p:it[1],d:it[2],tag:o.tag,from:!!(c.from||o.from),sess:!!o.sess,img:o.img,cat:c};
+  ALL.push(s);BY[id]=s;g._ids=(g._ids||[]).concat(id);
+})})});
+$("#nServ").textContent=ALL.length;
+
+/* ===== entrada ===== */
+(function(){var it=$("#intro");if(!it)return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){it.remove();return}
+  document.documentElement.style.overflow="hidden";
+  setTimeout(function(){it.classList.add("done");document.documentElement.style.overflow="";setTimeout(function(){it.remove()},1100)},2100);
+})();
+
+/* ===== faixa ===== */
+(function(){var w=[["Cílios","beleza"],["Sobrancelhas","expressão"],["Micropigmentação","naturalidade"],["Unhas","elegância"],["Cabelos","transformação"],["Estética","cuidado"],["Laser","tecnologia"]];
+var h=w.map(function(x){return "<span>"+x[0].toUpperCase()+" <i>"+x[1]+"</i></span>"}).join("");$("#ribbon").innerHTML=h+h})();
+
+/* ===== sacolinha ===== */
+var bag=[];
+function inBag(id){return bag.indexOf(id)>-1}
+function toggle(id){var i=bag.indexOf(id);if(i>-1)bag.splice(i,1);else{bag.push(id);toast(BY[id].n+" adicionado")}renderBag();syncButtons()}
+function priceLabel(s){return (s.from?"a partir de ":"")+brl(s.p)+(s.sess?" por sessão":"")}
+function renderBag(){
+  var el=$("#bag"),tot=0,from=false;
+  bag.forEach(function(id){var s=BY[id];tot+=s.p;if(s.from)from=true});
+  $("#bagCount").textContent=bag.length;
+  $("#bagTotal").textContent=(from?"a partir de ":"")+brl(tot);
+  $("#bagHint").textContent=bag.length===1?"1 serviço · toque para ver":bag.length+" serviços · toque para ver";
+  $("#bagList").innerHTML='<ul>'+bag.map(function(id){var s=BY[id];return '<li><span>'+esc(s.n)+'</span><span style="white-space:nowrap">'+priceLabel(s)+'<button type="button" data-rm="'+id+'">tirar</button></span></li>'}).join("")+'</ul><p class="tot">Total estimado. A Juliana confirma os valores e o horário com você.</p>';
+  $$("#bagList [data-rm]").forEach(function(b){b.onclick=function(){toggle(b.dataset.rm)}});
+  var msg="Olá, Juliana! Vim pelo site e quero agendar:\n"+bag.map(function(id){var s=BY[id];return "• "+s.n+" ("+priceLabel(s)+")"}).join("\n")+"\n\nTotal estimado: "+(from?"a partir de ":"")+brl(tot)+"\nQual o melhor horário?";
+  $("#bagWa").href=wa(msg);
+  el.classList.toggle("on",bag.length>0);
+  if(!bag.length){el.classList.remove("open");$("#bagToggle").setAttribute("aria-expanded","false")}
+  $("#wa").classList.toggle("hide",bag.length>0);
+}
+$("#bagToggle").onclick=function(){var o=$("#bag").classList.toggle("open");this.setAttribute("aria-expanded",o)};
+function syncButtons(){$$("[data-add]").forEach(function(b){var on=inBag(b.dataset.add);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",(on?"Tirar ":"Adicionar ")+BY[b.dataset.add].n)})}
+function addBtn(id){return '<button class="add" type="button" data-add="'+id+'" aria-pressed="false">'+PLUS+'</button>'}
+
+/* ===== procedimentos ===== */
+var cur="cilios",query="";
+function itemRow(s,showCat){
+  return '<div class="item"><div>'+(showCat?'<span class="cat-of">'+esc(s.cat.n.toUpperCase())+'</span>':'')+'<h4>'+esc(s.n)+(s.tag?'<em>'+esc(s.tag)+'</em>':'')+'</h4>'+(s.d?'<p>'+esc(s.d)+'</p>':'')+'</div><div class="price">'+(s.from?'<small>a partir de</small>':'')+(s.sess&&!s.from?'<small>por sessão</small>':'')+brl(s.p)+'</div>'+addBtn(s.id)+'</div>';
+}
+function renderCats(){
+  $("#cats").innerHTML='<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="busca" type="search" placeholder="Procurar serviço" aria-label="Procurar serviço" value="'+esc(query)+'"></div>'+CATS.map(function(c){var n=c.groups.reduce(function(a,g){return a+g.items.length},0);return '<button class="cat" role="tab" type="button" data-c="'+c.id+'" aria-selected="'+(c.id===cur&&!query)+'"><img src="img/'+c.img+'.jpg" alt="" style="object-position:'+c.pos+'"><span><b>'+c.n+'</b><small>'+n+' serviços</small></span></button>'}).join("");
+  $$("#cats .cat").forEach(function(b){b.onclick=function(){cur=b.dataset.c;setQuery("");renderCats();renderPanel();if(innerWidth<901){var p=$("#panel");var y=p.getBoundingClientRect().top+scrollY-150;scrollTo({top:y,behavior:"smooth"})}}});
+  var bi=$("#busca");bi.oninput=function(){setQuery(bi.value,true)};
+}
+function setQuery(v,fromInput){query=v.trim();$("#busca2").value=v;if($("#busca")&&$("#busca")!==document.activeElement)$("#busca").value=v;renderPanel();$$("#cats .cat").forEach(function(b){b.setAttribute("aria-selected",!query&&b.dataset.c===cur)})}
+$("#busca2").oninput=function(){setQuery(this.value,true)};
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+function renderPanel(){
+  var p=$("#panel");
+  if(query){
+    var q=norm(query),res=ALL.filter(function(s){return norm(s.n+" "+s.d+" "+s.cat.n).indexOf(q)>-1});
+    p.innerHTML='<div class="panel__body"><div class="grp">'+res.length+' RESULTADO'+(res.length===1?'':'S')+' PARA “'+esc(query.toUpperCase())+'”</div>'+(res.length?res.map(function(s){return itemRow(s,true)}).join(""):'<div class="empty">Nada encontrado. Tente outra palavra ou chame a Juliana no WhatsApp.</div>')+'</div>';
+  }else{
+    var c=CATS.filter(function(x){return x.id===cur})[0];
+    p.innerHTML='<div class="panel__head"><img src="img/'+c.img+'.jpg" alt="" style="object-position:'+c.pos+'"><h3>'+c.n+'</h3><p>'+c.s+'</p></div><div class="panel__body">'+c.groups.map(function(g){return (g.t?'<div class="grp">'+g.t.toUpperCase()+'</div>':'')+g._ids.map(function(id){return itemRow(BY[id])}).join("")}).join("")+(c.note?'<div class="note">'+c.note+'</div>':'')+'</div>';
+  }
+  $$("#panel [data-add]").forEach(function(b){b.onclick=function(){toggle(b.dataset.add)}});
+  syncButtons();
+}
+renderCats();renderPanel();
+
+/* ===== laser ===== */
+(function(){var c=CATS.filter(function(x){return x.id==="laser"})[0];
+  $("#laserGrid").innerHTML=c.groups[0]._ids.map(function(id){return BY[id]}).filter(function(s){return s.img}).map(function(s){return '<div class="lz rv"><img src="img/'+s.img+'.jpg" alt="'+esc(s.n)+', antes e depois ilustrativo" width="228" height="186"><div><h3>'+esc(s.n)+'</h3><p>'+esc(s.d)+'</p><div class="row"><b><small>'+(s.from?"a partir de":"por sessão")+'</small>'+brl(s.p)+'</b>'+addBtn(s.id)+'</div></div></div>'}).join("");
+  $$("#laserGrid [data-add]").forEach(function(b){b.onclick=function(){toggle(b.dataset.add)}});
+})();
+
+/* ===== cópias, links, revelar ===== */
+function copy(t,ok){try{navigator.clipboard.writeText(t).then(function(){toast(ok)},function(){toast(t)})}catch(e){toast(t)}}
+$("#copyAddr").onclick=function(){copy("Estrada de Itapecerica, 3557 - próximo ao Metrô Capão Redondo, São Paulo - SP","Endereço copiado")};
+$("#copyPix").onclick=function(){copy("11974368220","Chave Pix copiada")};
+$$("[data-wa]").forEach(function(a){a.href=wa(a.getAttribute("data-wa"))});
+renderBag();syncButtons();
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});$$(".rv").forEach(function(el){io.observe(el)})}else $$(".rv").forEach(function(el){el.classList.add("in")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("#bag").classList.remove("open")}});
+})();
+</script>
+
+</body>
+</html>
