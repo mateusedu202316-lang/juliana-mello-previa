@@ -239,6 +239,34 @@ footer .fl{font-size:13px;opacity:.6;letter-spacing:.06em}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .rv{transform:translateY(24px);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .rv.in{transform:none}
+/* quem sou eu */
+#juliana{background:var(--paper);overflow:hidden}
+.me{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,6vw,90px);align-items:center}
+.me__bg{position:absolute;right:-2%;top:6%;font-family:var(--f-script);font-size:clamp(120px,19vw,280px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(180,87,122,.18);pointer-events:none;white-space:nowrap;user-select:none}
+.me h2 .script{color:var(--wine)}
+.me .lead + .lead{margin-top:14px}
+.me__quote{margin:26px 0 0;font-family:var(--f-display);font-style:italic;font-size:clamp(22px,2.5vw,29px);line-height:1.25;color:var(--ink);padding-left:20px;border-left:2px solid var(--rose)}
+.me__stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.me__stats div{background:var(--bg);border-radius:var(--r-md);padding:16px 16px 14px;border:1px solid var(--line)}
+.me__stats b{display:block;font-family:var(--f-display);font-size:clamp(30px,3.4vw,40px);font-weight:600;line-height:1;color:var(--wine)}
+.me__stats span{display:block;font-size:13.5px;line-height:1.35;color:var(--muted);margin-top:6px}
+.me__more{margin-top:28px}
+.me__more h3{font-family:var(--f-caps);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:400}
+.me__chips{display:flex;flex-wrap:wrap;gap:8px}
+.me__chips span{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:var(--soft);font-size:14px;line-height:1.2;color:var(--ink)}
+.me__chips span::before{content:"♡";color:var(--wine)}
+.me__sign{margin:26px 0 0;font-family:var(--f-script);font-size:clamp(40px,4.6vw,56px);line-height:1;color:var(--wine)}
+.me__sign small{display:block;font-family:var(--f-caps);font-size:11px;letter-spacing:.3em;color:var(--muted);margin-top:8px}
+.me__pic{position:relative;max-width:460px;width:100%;margin-inline:auto}
+.me__pic img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:50% 30%;border-radius:999px 999px var(--r-lg) var(--r-lg);box-shadow:0 40px 70px -40px rgba(28,27,28,.55)}
+.me__pic::before{content:"";position:absolute;inset:-14px -14px 14px 14px;border:1px solid var(--rose);border-radius:999px 999px var(--r-lg) var(--r-lg);z-index:-1}
+.me__pic::after{content:"";position:absolute;width:62%;aspect-ratio:1;left:-22%;bottom:-8%;border-radius:50%;background:var(--soft);z-index:-2}
+.me__badge{position:absolute;left:-9%;bottom:12%;background:var(--deep);color:var(--deep-ink);border-radius:20px;padding:16px 20px 14px;box-shadow:0 22px 40px -20px rgba(0,0,0,.6);text-align:center}
+.me__badge b{display:block;font-family:var(--f-display);font-size:40px;font-weight:600;line-height:.9;color:var(--rose)}
+.me__badge span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-top:6px}
+.me__tag{position:absolute;right:-5%;top:60%;background:#fff;border-radius:999px;padding:9px 16px;font-family:var(--f-script);font-size:24px;line-height:1;color:var(--wine);box-shadow:0 14px 30px -16px rgba(28,27,28,.45);transform:rotate(-6deg)}
+@media(max-width:900px){.me{grid-template-columns:1fr}.me__pic{order:-1;max-width:340px}.me__badge{left:-4%}.me__tag{right:-2%;top:64%}.me__bg{top:2%}}
+@media(max-width:520px){.me__stats{grid-template-columns:1fr 1fr}.me__stats div:last-child{grid-column:1 / -1}.me__pic{max-width:290px}.me__badge{padding:12px 15px 11px}.me__badge b{font-size:32px}}
 /* trabalhos reais */
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .shot{margin:0;position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--soft)}
@@ -310,7 +338,7 @@ footer .fl{font-size:13px;opacity:.6;letter-spacing:.06em}
   <ul>
     <li><a href="#procedimentos">Procedimentos</a></li>
     <li><a href="#trabalhos">Trabalhos</a></li>
-    <li><a href="#sobre">Quem somos</a></li>
+    <li><a href="#juliana">Quem sou eu</a></li>
     <li><a href="#antes">Antes de vir</a></li>
     <li><a href="#local">Como chegar</a></li>
   </ul>
@@ -363,6 +391,31 @@ footer .fl{font-size:13px;opacity:.6;letter-spacing:.06em}
     <figure class="shot rv"><button type="button" data-full="img/real-labial.jpg" data-g="gal" data-cap="Micropigmentação Labial" data-cat="Micropigmentação" aria-label="Ampliar foto: Micropigmentação Labial"><img src="img/real-labial.jpg" alt="Micropigmentação Labial feito no Studio Juliana Mello" loading="lazy" width="800" height="1000" style="object-position:50% 40%"><span class="zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></button><figcaption><small>MICROPIGMENTAÇÃO</small><b>Micropigmentação Labial</b></figcaption></figure>
   </div>
   <div class="gal-cta rv"><p>Gostou de algum? Agende o seu.</p><a class="btn" data-wa="Olá, Juliana! Vi os trabalhos no site e quero agendar um horário." href="#" target="_blank" rel="noopener">Quero agendar</a></div>
+</div></section>
+
+<section id="juliana"><div class="me__bg" aria-hidden="true">Juliana</div><div class="w me">
+  <div class="rv">
+    <div class="eyebrow">Quem sou eu</div>
+    <h2 class="h2" style="margin-block:16px 18px">Prazer, eu sou a <span class="script">Juliana.</span></h2>
+    <p class="lead">Sou formada em Estética e estou há mais de 20 anos no ramo da beleza. Antes de chegar aqui, trabalhei como professora e recepcionista e sonhava em ser modelo. Foi na beleza que eu me encontrei.</p>
+    <p class="lead">O Studio Juliana Mello é a realização do meu desejo de ter o meu próprio negócio. Cada atendimento é feito com o carinho de quem é apaixonada pelo dom que Deus me deu.</p>
+    <p class="me__quote">“Sou comprometida, batalhadora e sonhadora.”</p>
+    <div class="me__stats">
+      <div><b>Estética</b><span>formação na área</span></div>
+      <div><b>Sonho</b><span>realizado: o meu próprio studio</span></div>
+      <div><b>Cuidado</b><span>em cada detalhe do atendimento</span></div>
+    </div>
+    <div class="me__more">
+      <h3>Um pouco de mim</h3>
+      <div class="me__chips"><span>Minha família é meu porto seguro</span><span>Amo dançar e viajar</span><span>Reunir os amigos</span><span>Apaixonada pelo que faço</span></div>
+    </div>
+    <p class="me__sign">Juliana Mello<small>Fundadora do Studio</small></p>
+  </div>
+  <div class="me__pic rv">
+    <img src="img/juliana.jpg" alt="Juliana Mello, fundadora do Studio Juliana Mello, em seu studio" width="900" height="1350" loading="lazy">
+    <div class="me__tag">essa sou eu ♡</div>
+    <div class="me__badge"><b>20+</b><span>anos de beleza</span></div>
+  </div>
 </div></section>
 
 <section id="sobre"><div class="w about">
