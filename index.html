@@ -301,6 +301,24 @@ footer .fl{font-size:13px;opacity:.6;letter-spacing:.06em}
 .shot.feat{grid-row:span 2}
 .shot.feat button{height:100%}.shot.feat img{height:100%;aspect-ratio:auto}
 @media(max-width:700px){.shot.feat{grid-row:auto;grid-column:1 / -1}.shot.feat button{height:auto}.shot.feat img{aspect-ratio:1/1;height:auto}.gal .shot:last-child{grid-column:1 / -1}.gal .shot:last-child img{aspect-ratio:16/10}}
+.course{margin-top:clamp(48px,7vw,84px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--deep);color:var(--deep-ink);border-radius:var(--r-lg);padding:clamp(24px,4vw,52px);position:relative;overflow:hidden}
+.course::before{content:"";position:absolute;width:380px;height:380px;left:-140px;bottom:-200px;border-radius:50%;background:radial-gradient(rgba(242,195,210,.18),rgba(242,195,210,0) 70%);pointer-events:none}
+.course .eyebrow{color:var(--rose)}
+.course h3{font-size:clamp(34px,4.4vw,54px);line-height:1;margin:14px 0 14px}
+.course h3 .script{color:var(--rose)}
+.course p{margin:0;color:rgba(245,241,243,.75);font-size:16px;line-height:1.6}
+.course__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.course__item{border:1px solid rgba(242,195,210,.22);background:rgba(255,255,255,.04);border-radius:20px;padding:22px 20px;display:grid;gap:8px;align-content:start}
+.course__item i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:var(--deep)}
+.course__item i svg{width:24px;height:24px}
+.course__item small{font-family:var(--f-caps);font-size:11px;letter-spacing:.28em;color:var(--rose);margin-top:6px}
+.course__item b{font-family:var(--f-display);font-size:clamp(24px,2.4vw,28px);font-weight:600;line-height:1.1}
+.course__item span{font-size:14px;color:rgba(245,241,243,.7);line-height:1.45}
+.course__cta{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border-top:1px solid rgba(242,195,210,.18);padding-top:22px}
+.course__cta p{font-family:var(--f-display);font-style:italic;font-size:clamp(19px,2vw,23px);color:var(--deep-ink)}
+.course .btn{background:var(--rose);color:var(--deep);box-shadow:none}
+@media(max-width:900px){.course{grid-template-columns:1fr}}
+@media(max-width:520px){.course__list{grid-template-columns:1fr}}
 /* trabalhos reais */
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .shot{margin:0;position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--soft)}
@@ -373,6 +391,7 @@ footer .fl{font-size:13px;opacity:.6;letter-spacing:.06em}
     <li><a href="#procedimentos">Procedimentos</a></li>
     <li><a href="#trabalhos">Trabalhos</a></li>
     <li><a href="#juliana">Quem sou eu</a></li>
+    <li><a href="#cursos">Cursos</a></li>
     <li><a href="#antes">Antes de vir</a></li>
     <li><a href="#local">Como chegar</a></li>
   </ul>
@@ -462,13 +481,13 @@ footer .fl{font-size:13px;opacity:.6;letter-spacing:.06em}
   <div class="rv">
     <div class="eyebrow">Quem sou eu</div>
     <h2 class="h2" style="margin-block:16px 18px">Prazer, eu sou a <span class="script">Juliana.</span></h2>
-    <p class="lead">Sou formada em Estética e estou há mais de 20 anos no ramo da beleza. Antes de chegar aqui, trabalhei como professora e recepcionista e sonhava em ser modelo. Foi na beleza que eu me encontrei.</p>
-    <p class="lead">O Studio Juliana Mello é a realização do meu desejo de ter o meu próprio negócio. Cada atendimento é feito com o carinho de quem é apaixonada pelo dom que Deus me deu.</p>
+    <p class="lead">Tenho 41 anos, sou formada em Estética e estou há 25 anos na área da beleza. Antes de chegar aqui, trabalhei como professora e recepcionista e sonhava em ser modelo. Foi na beleza que eu me encontrei.</p>
+    <p class="lead">O Studio Juliana Mello é a realização do meu desejo de ter o meu próprio negócio. Hoje, além de atender, também ministro cursos de Alongamento de Cílios e Alongamento de Unhas. Cada atendimento é feito com o carinho de quem é apaixonada pelo dom que Deus me deu.</p>
     <p class="me__quote">“Sou comprometida, batalhadora e sonhadora.”</p>
     <div class="me__stats">
+      <div><b>25 anos</b><span>na área da beleza</span></div>
       <div><b>Estética</b><span>formação na área</span></div>
-      <div><b>Sonho</b><span>realizado: o meu próprio studio</span></div>
-      <div><b>Cuidado</b><span>em cada detalhe do atendimento</span></div>
+      <div><b>Cursos</b><span>de cílios e unhas ministrados por mim</span></div>
     </div>
     <div class="me__more">
       <h3>Um pouco de mim</h3>
@@ -479,7 +498,21 @@ footer .fl{font-size:13px;opacity:.6;letter-spacing:.06em}
   <div class="me__pic rv">
     <img src="img/juliana.jpg" alt="Juliana Mello, fundadora do Studio Juliana Mello, em seu studio" width="900" height="1350" loading="lazy">
     <div class="me__tag">essa sou eu ♡</div>
-    <div class="me__badge"><b>20+</b><span>anos de beleza</span></div>
+    <div class="me__badge"><b>25</b><span>anos de beleza</span></div>
+  </div>
+</div>
+<div class="w">
+  <div class="course rv" id="cursos">
+    <div>
+      <div class="eyebrow">Cursos com a Juliana</div>
+      <h3>Aprenda com quem <span class="script">vive a beleza.</span></h3>
+      <p>Com 25 anos na área e experiência como professora, eu ministro cursos para quem quer começar ou se aperfeiçoar na profissão, com a mesma dedicação e o mesmo cuidado que levo para cada atendimento.</p>
+    </div>
+    <div class="course__list">
+      <div class="course__item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M6 6.8 4.6 5M12 6V3.6M18 6.8 19.4 5"/></svg></i><small>CURSO</small><b>Alongamento de Cílios</b><span>Técnicas de extensão de cílios para um resultado bonito, seguro e profissional.</span></div>
+      <div class="course__item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M8 21V9a4 4 0 0 1 8 0v12"/><path d="M8 13h8"/><path d="M10 9.2a2 2 0 0 1 4 0V13h-4Z"/></svg></i><small>CURSO</small><b>Alongamento de Unhas</b><span>Técnicas de alongamento para unhas resistentes, elegantes e bem acabadas.</span></div>
+    </div>
+    <div class="course__cta"><p>Quer saber datas, valores e conteúdo? Fale comigo.</p><a class="btn" data-wa="Olá, Juliana! Vi no site que você ministra cursos e quero saber mais sobre o curso de alongamento de cílios / unhas." href="#" target="_blank" rel="noopener">Quero saber dos cursos</a></div>
   </div>
 </div></section>
 
